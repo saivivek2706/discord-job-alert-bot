@@ -37,7 +37,7 @@ a Postgres connection string, and (optionally) a Brevo key for e-mail.
   one e-mail with a link per job.
 - **Company watchlist.** `/companywatch add` follows specific companies (e.g. Google, Stripe). Each
   company watch has its own filters and sends only the matching jobs, by e-mail, Discord, or both.
-- **Nine sources**, mixing job boards, remote feeds and company career boards.
+- **Thirteen sources**, mixing job boards, remote feeds and company career boards.
 - **Survives restarts.** Watches and "already posted" memory live in Postgres.
 - **Polite and cheap.** Rate-limited, cached, and built around a free Postgres plan.
 
@@ -100,7 +100,7 @@ as seen, and never sends e-mail.
 | Remote OK | Public JSON feed | yes |
 | Himalayas | Public search API (role, country, seniority, newest first) | yes |
 | Jobicy | Public JSON feed (last 7 days) | yes |
-| We Work Remotely | Public RSS | yes |
+| We Work Remotely | Public RSS | yes |\n| Arbeitnow | Public job-board JSON API | yes |\n| Remotive | Public remote-jobs JSON API | yes |
 | Ashby, Greenhouse, Lever, SmartRecruiters | Company career boards listed in [`companies.json`](companies.json) | yes |
 | Workday | Per-company `*.myworkdayjobs.com` careers sites listed in `companies.json` | yes (list dates often relative) |
 
@@ -116,7 +116,7 @@ publishes its own openings. There is no public "list every company" API, so the 
   by Cloudflare from some cloud IPs; failed boards are skipped.
 
 Enable **any combination** of those five board sources (1–5) via `ENABLED_SOURCES` (comma
-separated). The default turns all five on. Unknown slugs / boards are skipped and logged.
+separated). The default turns all five on. Unknown slugs / boards are skipped and logged. Arbeitnow and Remotive are enabled by default as additional keyless public feeds.
 
 Turn a source off by removing its name from `ENABLED_SOURCES`.
 

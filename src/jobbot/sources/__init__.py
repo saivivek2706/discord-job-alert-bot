@@ -8,6 +8,7 @@ from .company_boards import AshbySource, GreenhouseSource, LeverSource, load_com
 from .instahyre import InstahyreSource
 from .linkedin import LinkedInSource
 from .remote_feeds import HimalayasSource, JobicySource, RemoteOKSource, WeWorkRemotelySource
+from .public_boards import ArbeitnowSource, RemotiveSource
 from .smartrecruiters import SmartRecruitersSource
 from .workday import WorkdaySource, parse_workday_board
 
@@ -36,6 +37,8 @@ def build_sources(
         "himalayas": lambda: HimalayasSource(http),
         "jobicy": lambda: JobicySource(http),
         "weworkremotely": lambda: WeWorkRemotelySource(http),
+        "arbeitnow": lambda: ArbeitnowSource(http),
+        "remotive": lambda: RemotiveSource(http),
         "ashby": lambda: AshbySource(http, companies.get("ashby", [])),
         "greenhouse": lambda: GreenhouseSource(http, companies.get("greenhouse", [])),
         "lever": lambda: LeverSource(http, companies.get("lever", [])),

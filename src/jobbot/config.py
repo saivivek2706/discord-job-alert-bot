@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 DEFAULT_SOURCES = (
     "linkedin,instahyre,remoteok,himalayas,jobicy,weworkremotely,"
-    "ashby,greenhouse,lever,smartrecruiters,workday"
+    "ashby,greenhouse,lever,smartrecruiters,workday,arbeitnow,remotive"
 )
 
 
