@@ -63,6 +63,13 @@ def test_embed_contains_the_essentials():
     assert embed.footer.text == "via Test"
 
 
+def test_embed_marks_unspecified_experience_without_guessing_from_title():
+    job = make_job(title="Senior Backend Engineer", yoe_min=None, yoe_max=None)
+    embed = job_embed(job)
+    assert "Experience not specified" in embed.description
+    assert "4+ yrs" not in embed.description
+
+
 def test_embeds_are_sent_ten_at_a_time():
     embeds = [job_embed(make_job(job_id=str(i))) for i in range(23)]
     assert [len(g) for g in chunk_embeds(embeds)] == [10, 10, 3]
