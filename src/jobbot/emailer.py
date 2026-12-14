@@ -45,9 +45,9 @@ def _safe_url(url: str) -> str | None:
 
 def _facts(job: Job, now: datetime) -> list[str]:
     facts: list[str] = []
-    exp = experience_text(job)
-    if exp:
-        facts.append(exp)
+    # E-mails retain the original contract: show experience only when the listing states it.
+    if job.yoe_min is not None:
+        facts.append(experience_text(job))
     badge = _MODE_LABELS.get(job_mode(job) or "")
     if badge:
         facts.append(badge)

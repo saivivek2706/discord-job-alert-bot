@@ -25,10 +25,10 @@ SOURCE_COLORS = {
 EMBEDS_PER_MESSAGE = 10
 
 
-def experience_text(job: Job) -> str | None:
-    """Only experience that the listing states; guesses from the title are not shown."""
+def experience_text(job: Job) -> str:
+    """Show stated experience, or clearly mark it as unspecified; never guess from the title."""
     if job.yoe_min is None:
-        return None
+        return "Experience not specified"
     if job.yoe_max is None:
         return f"{job.yoe_min:g}+ yrs"
     if job.yoe_max == job.yoe_min:
@@ -46,8 +46,7 @@ def job_embed(job: Job) -> discord.Embed:
     lines.append(" · ".join(part for part in (head, where) if part) or "—")
     facts: list[str] = []
     exp = experience_text(job)
-    if exp:
-        facts.append(exp)
+    facts.append(exp)
     badge = _MODE_LABELS.get(job_mode(job) or "")
     if badge:
         facts.append(badge)
