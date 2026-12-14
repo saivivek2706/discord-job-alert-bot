@@ -81,6 +81,19 @@ def test_title_seniority(title, expected):
     assert infer_experience_from_title(title) == expected
 
 
+def test_experience_overlap_2_to_4_years():
+    cases = [
+        (2, 4, True),
+        (3, 5, True),
+        (4, None, True),  # senior title inference reaches the 4-year boundary
+        (5, None, False),
+        (0, 1, False),
+        (None, None, True),  # unknown experience remains eligible for review
+    ]
+    for job_min, job_max, expected in cases:
+        assert experience_overlaps(job_min, job_max, 2, 4) is expected
+
+
 # -------------------------------------------------------------------------- roles
 
 
